@@ -19,7 +19,7 @@ Class codes: **1 water · 2 vegetation · 3 urban · 4 bare soil · 0 unlabeled*
 5. **Independent test:** score the Python map against **ESA WorldCover 2021** (10 m, tile N39W009, remapped to the same 4 classes). Agreement ~74%; urban is the class that fails.
 6. **DEM does not help.** Copernicus GLO-30 elevation, slope and aspect were added as features and the forest was retrained on WorldCover labels (not NDVI thresholds). Spatial-block CV goes from **0.907** (S1+S2) to **0.911** (S1+S2+DEM). That +0.4 pp is noise, not a real gain. What *does* help is changing the labels: urban recall rises from ~0.05 to ~0.83.
 
-Hand-drawn QGIS ROIs are still optional.
+Classification of the four classes is treated as **done**. Next is a **change map** (below).
 
 ---
 
@@ -234,6 +234,8 @@ With WorldCover labels, **σ⁰ VV** is the top feature (not NDVI). Optical B2/B
 
 **Conclusion: DEM does not help.** The two bars in figure 15 are the same height. The +0.4 percentage points is within fold noise. Fixing the **labels** (WorldCover instead of NDVI rules) is what recovered urban. Terrain did not.
 
+S1+S2 already explain WorldCover land cover in this AOI; topography is correlated with the river and the coast but not with the urban–vegetation confusion, so DEM does not improve spatial-block accuracy or urban recall.
+
 Figure 16 is the confusion matrix for S1+S2+DEM on spatial hold-out pixels (rows = WorldCover, columns = predicted). Diagonal = correct.
 
 - Water: almost perfect.
@@ -249,10 +251,26 @@ Figure 16 is the confusion matrix for S1+S2+DEM on spatial hold-out pixels (rows
 
 ---
 
-## Not produced yet
+## Next: 2021 → 2026 change map (what I am doing now)
 
-| Item | Status |
-|------|--------|
-| `08_python_rf_vs_qgis_rois_confusion.png` | After polygons in `code_Porto/labels/rois.geojson` |
-| Dynamic World (date-matched 2026 labels) | Needs Earth Engine project signup |
-| Second classifier (SVM or XGBoost) under the same spatial CV | Later |
+The four-class map is the **base layer**, not the end of the project. WorldCover is **2021**; the Sentinel stack is **October 2026**. That date gap used to be a limitation. It is now the signal.
+
+**Plan.** Compare ESA WorldCover 2021 (`map_worldcover_4class.tif`) with the RF trained on WorldCover labels (`map_python_rf_worldcover_labels.tif` — the map that actually finds urban). Pixel-wise transitions, then keep only **spatially clustered** changes (not isolated noisy pixels).
+
+| WorldCover 2021 | RF 2026 | Interpretation |
+|-----------------|---------|----------------|
+| vegetation | urban | candidate **new sealing / construction** |
+| urban | vegetation | candidate **greening** or demolition |
+| anything | water / water → land | treat with care (river edge, tides) |
+
+**What I will do now**
+
+1. Build a transition raster (from-class × to-class) on the same 20 m grid.
+2. Focus on **vegetation → urban** (soil sealing) and **urban → vegetation**.
+3. Drop salt-and-pepper: majority filter and/or connected components with a minimum patch size (e.g. 0.2–0.5 ha).
+4. Map and tabulate **hectares** of candidate change; one figure next to the class maps (after 16).
+5. Be honest: some “change” is still **urban↔vegetation confusion** (the remaining error in fig. 16), not real construction. Clustered patches in the metropolitan fabric are the ones to inspect (optical RGB / SAR VV).
+
+Optional later: Dynamic World at the 2026 date would clean the “after” labels; QGIS ROIs or a second classifier are not required for this step.
+
+**Why this follows the previous work.** The leaked map (fig. 04) almost has no city, so it cannot measure urban growth. The WorldCover-trained map (fig. 11) can. DEM stays out of the classifier: it did not separate urban from vegetation, so it is not used to detect sealing either (it can overlay flood-prone low areas **after** the change map exists).
