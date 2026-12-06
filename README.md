@@ -236,18 +236,22 @@ With WorldCover labels, **σ⁰ VV** is the top feature (not NDVI). Optical B2/B
 
 S1+S2 already explain WorldCover land cover in this AOI; topography is correlated with the river and the coast but not with the urban–vegetation confusion, so DEM does not improve spatial-block accuracy or urban recall.
 
-Figure 16 is the confusion matrix for S1+S2+DEM on spatial hold-out pixels (rows = WorldCover, columns = predicted). Diagonal = correct.
+The matrix that matches the **useful** model (S1+S2 only, fig. 11) is **figure 17**. Figure 16 is the same table with DEM; it looks the same, which is the point.
+
+Rows = WorldCover, columns = predicted, spatial hold-out. Diagonal = correct.
 
 - Water: almost perfect.
 - Vegetation: strong; some mix with urban.
-- Urban: **~83% recall** (was ~5% in figure 07).
+- Urban: **~82% recall** without DEM, **~83%** with DEM (was ~5% in figure 07).
 - Bare soil: still weak (only ~600 pixels — not enough to learn).
 
 ![Spatial CV S1+S2 vs DEM](code_Porto/results/15_spatial_cv_s1s2_vs_dem.png)
 
+![S1+S2 vs WorldCover spatial-CV confusion](code_Porto/results/17_python_rf_s1s2_spatial_cv_confusion.png)
+
 ![DEM model spatial-CV confusion](code_Porto/results/16_python_rf_dem_spatial_cv_confusion.png)
 
-`15_spatial_cv_s1s2_vs_dem.png` · `16_python_rf_dem_spatial_cv_confusion.png`
+`15_spatial_cv_s1s2_vs_dem.png` · `17_python_rf_s1s2_spatial_cv_confusion.png` (the one to show) · `16_python_rf_dem_spatial_cv_confusion.png` (DEM; nearly identical)
 
 ---
 

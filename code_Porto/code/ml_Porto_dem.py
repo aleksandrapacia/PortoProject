@@ -373,6 +373,13 @@ def main() -> None:
     print(f"Wrote {RESULTS / '15_spatial_cv_s1s2_vs_dem.png'}")
 
     plot_cm(
+        cv_base["cm"],
+        cv_base["mean"],
+        cv_base["n"],
+        "S1+S2 vs WorldCover (spatial CV)",
+        RESULTS / "17_python_rf_s1s2_spatial_cv_confusion.png",
+    )
+    plot_cm(
         cv_dem["cm"],
         cv_dem["mean"],
         cv_dem["n"],

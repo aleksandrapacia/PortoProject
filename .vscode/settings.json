@@ -1,0 +1,4 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/code_Porto/.venv/bin/python",
+  "python.analysis.extraPaths": []
+}

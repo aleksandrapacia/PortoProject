@@ -68,7 +68,7 @@ mndwi = X_matrix[:, target_bands.index('MNDWI_M')]
 ndvi = X_matrix[:, target_bands.index('NDVI_M')]
 sar_vh = X_matrix[:, target_bands.index('Sigma0_VH_S')]
 
-# NOTE: If your SAR band is in dB rather than linear amplitude,
+# NOTE: If  SAR band is in dB rather than linear amplitude,
 # replace (sar_vh > 0.15) with an appropriate dB threshold (e.g. sar_vh > -12.0)
 water_mask = mndwi > 0.1
 veg_mask = (ndvi > 0.4) & (~water_mask)
