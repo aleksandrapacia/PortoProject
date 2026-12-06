@@ -74,8 +74,7 @@ Raw SAFE archives are not in git. Open SNAP products with **File → Open** → 
 
 GeoTIFF copy and STAC metadata: `data/raw/`.
 
-**Independent test labels:** ESA WorldCover 2021, 10 m, tile N39W009. CORINE is 100 m — too coarse, not used.
-
+**Independent test labels:** ESA WorldCover 2021, 10 m, tile N39W009. 
 **DEM:** Copernicus GLO-30 from Planetary Computer, warped to the collocate grid (`map_copernicus_dem.tif`). Elevation about −2 to 413 m. Slope and aspect (sin/cos) are derived in `ml_Porto_dem.py`.
 
 ---
