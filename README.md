@@ -2,8 +2,6 @@
 
 **Title:** Fusing Sentinel-1 SAR and Sentinel-2 optical data in SNAP for land-cover classification of Porto (Random Forest, spatial-block validation)
 
-Erasmus project, Universidade do Porto (Geospatial Engineering). Home university: AGH Krakow.
-
 https://github.com/aleksandrapacia/PortoProject
 
 Class codes: **1 water · 2 vegetation · 3 urban · 4 bare soil · 0 unlabeled**.
