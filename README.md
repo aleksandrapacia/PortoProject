@@ -109,11 +109,9 @@ Colours on every class map: **blue water · green vegetation · red urban · bro
 
 There are **two chapters**.
 
-**Chapter 1 (01–07)** is SNAP, then a Python map trained on NDVI/MNDWI thresholds. That map looks pretty and scores near 100% on a random split, but it is a **leak**. Against WorldCover it is only ~74%, and it almost never finds the city.
+**Chapter 1 (01–07)** is SNAP, then a Python map trained on NDVI/MNDWI thresholds. That map scores near 100% on a random split, but it is a **leak**. Against WorldCover it is only ~74%, and it almost never finds the city.
 
 **Chapter 2 (09–16)** retrains on WorldCover labels and adds a DEM. The city appears. **The DEM does not improve the classification** (0.907 vs 0.911). Radar VV becomes the most important feature once the leak is gone.
-
-There is no **08** yet (QGIS polygons).
 
 ### What changed in the tidy-up
 
